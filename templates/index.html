@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOC Alert Triage Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <header class="console-header">
+    <div class="console-header__left">
+      <div class="console-logo">
+        <span class="console-logo__bracket">[</span>SOC-TRIAGE<span class="console-logo__bracket">]</span>
+      </div>
+      <span class="console-status"><span class="status-dot"></span>AI ENGINE ONLINE</span>
+    </div>
+    <div class="console-header__right">v1.0 · Analyst Console</div>
+  </header>
+
+  <main class="console-main">
+    <section class="input-panel">
+      <p class="input-panel__eyebrow">01 / SUBMIT INDICATOR</p>
+      <h1 class="input-panel__title">Drop an IP, domain, or file hash.<br>Let the engine triage it.</h1>
+
+      <div class="input-row">
+        <input
+          type="text"
+          id="indicatorInput"
+          placeholder="e.g. 185.220.101.5  ·  malicious-domain.com  ·  44d88612fea8a8f36de82e1278abb02f"
+          autocomplete="off"
+        />
+        <button id="triageBtn">
+          <span id="btnLabel">RUN TRIAGE</span>
+        </button>
+      </div>
+      <p class="input-hint" id="inputHint">Detected type will appear here once you start typing.</p>
+    </section>
+
+    <section class="scan-panel" id="scanPanel" hidden>
+      <div class="scan-line"></div>
+      <p id="scanText">QUERYING THREAT INTELLIGENCE SOURCES...</p>
+    </section>
+
+    <section class="results-panel" id="resultsPanel" hidden>
+
+      <div class="verdict-card" id="verdictCard">
+        <div class="verdict-card__top">
+          <span class="verdict-eyebrow">AI VERDICT</span>
+          <span class="severity-badge" id="severityBadge">—</span>
+        </div>
+        <h2 id="classificationText">—</h2>
+        <p id="summaryText" class="verdict-summary">—</p>
+        <div class="confidence-row">
+          <span>CONFIDENCE</span>
+          <div class="confidence-bar"><div class="confidence-bar__fill" id="confidenceFill"></div></div>
+          <span id="confidenceValue">0%</span>
+        </div>
+        <div class="actions-block">
+          <p class="actions-block__title">RECOMMENDED ACTIONS</p>
+          <ul id="actionsList"></ul>
+        </div>
+      </div>
+
+      <div class="intel-grid">
+        <div class="intel-card">
+          <p class="intel-card__title">VIRUSTOTAL</p>
+          <div id="vtContent" class="intel-card__body">—</div>
+        </div>
+        <div class="intel-card">
+          <p class="intel-card__title">ABUSEIPDB</p>
+          <div id="abuseContent" class="intel-card__body">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="error-panel" id="errorPanel" hidden>
+      <p id="errorText"></p>
+    </section>
+  </main>
+
+  <footer class="console-footer">
+    Built for SOC L1 triage practice · VirusTotal + AbuseIPDB + Claude
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
